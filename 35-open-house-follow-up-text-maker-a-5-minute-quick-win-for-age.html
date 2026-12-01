@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Open House Follow-Up Text Maker</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#222}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select{width:100%;padding:8px;box-sizing:border-box;margin-top:4px;font-size:16px}
+button{margin-top:16px;margin-right:8px;padding:10px 16px;background:#1f5fbf;color:#fff;border:0;border-radius:6px;font-size:16px;cursor:pointer}
+#out{white-space:pre-wrap;background:#f4f6fa;border:1px solid #ccc;border-radius:6px;padding:12px;margin-top:16px}
+.note{font-size:13px;color:#555;margin-top:24px}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Free 5-minute tool for agents: make open house follow-up texts and emails in a few clicks. Runs in your browser, nothing saved. Want short AI listing clips? Look at Higgsfield: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Open House Follow-Up Text Maker</h1>
+<p>Fill in the boxes and click the button. You get three short messages. Nothing is sent or saved.</p>
+<label>Your name<input id='agent' placeholder='Sam Lee'></label>
+<label>Buyer's first name<input id='buyer' placeholder='Maria'></label>
+<label>Property street<input id='street' placeholder='12 Oak Lane'></label>
+<label>One thing they liked<input id='liked' placeholder='the sunny kitchen'></label>
+<label>Next step<select id='next'>
+<option>a call this week</option>
+<option>a second showing</option>
+<option>a quick chat about financing options</option>
+</select></label>
+<button id='go'>Make messages</button>
+<button id='copy'>Copy all</button>
+<div id='out' hidden></div>
+<p class='note'>Tip: check your local rules and your brokerage policy before you send any message.</p>
+<script>
+const NL = String.fromCharCode(10);
+const $ = id => document.getElementById(id);
+const pick = (v, fallback) => v.trim() || fallback;
+
+$('go').addEventListener('click', () => {
+  const agent = pick($('agent').value, 'Your name');
+  const buyer = pick($('buyer').value, 'there');
+  const street = pick($('street').value, 'the home');
+  const liked = pick($('liked').value, 'the home');
+  const next = $('next').value;
+
+  const text = 'Hi ' + buyer + ', thanks for visiting ' + street + ' today. I hope you liked ' + liked + '. Would you like ' + next + '? - ' + agent;
+  const email = ['Subject: Your visit to ' + street, '', 'Hi ' + buyer + ',', '', 'Thank you for coming to the open house at ' + street + '. You mentioned ' + liked + '. If you have questions, just reply to this email.', '', 'I would be glad to set up ' + next + '.', '', 'Best,', agent].join(NL);
+  const social = 'Thanks for stopping by ' + street + ', ' + buyer + '! Want ' + next + '? Reply here. - ' + agent;
+
+  const out = $('out');
+  out.textContent = ['Option 1: Text message', text, 'Option 2: Email', email, 'Option 3: Short social reply', social].join(NL + NL + '----------' + NL + NL);
+  out.hidden = false;
+});
+
+$('copy').addEventListener('click', () => {
+  const text = $('out').textContent;
+  if (!text) return;
+  navigator.clipboard.writeText(text)
+    .then(() => alert('Copied!'))
+    .catch(() => alert('Copy failed. Select the text and copy it by hand.'));
+});
+</script>
+</body>
+</html>
