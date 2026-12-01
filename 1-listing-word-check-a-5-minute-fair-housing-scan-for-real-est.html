@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Listing Word Check</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+h1 { font-size: 1.6em; margin-bottom: 4px; }
+textarea { width: 100%; height: 220px; font-size: 1em; padding: 10px; box-sizing: border-box; }
+button { background: #1a5fb4; color: #fff; border: 0; padding: 10px 16px; font-size: 1em; border-radius: 6px; cursor: pointer; margin-top: 8px; }
+button.secondary { background: #666; }
+.box { border: 1px solid #ccc; border-radius: 6px; padding: 12px; margin-top: 16px; }
+.flag { background: #ffe9a8; padding: 1px 3px; border-radius: 3px; }
+.ok { color: #1e7b34; font-weight: bold; }
+.note { font-size: 0.9em; color: #555; }
+.preview { white-space: pre-wrap; }
+li { margin-bottom: 8px; }
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Quick listing check for agents: paste your description and spot words that may need a second look under fair housing rules. Runs in your browser, no sign-up. Want AI video clips for listings? You could check Higgsfield: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Listing Word Check</h1>
+<p>Paste your listing description. This page points out words that may need a second look under fair housing rules. It runs in your browser only. Nothing you type is sent anywhere.</p>
+<textarea id='text' placeholder='Paste your listing description here'></textarea><br>
+<button id='checkBtn'>Check my text</button>
+<button id='clearBtn' class='secondary'>Clear</button>
+<div class='box' id='stats'></div>
+<div class='box' id='results'></div>
+<p class='note'>This page is a helper, not legal advice. Check your state rules and your broker guidance before you publish.</p>
+
+<script>
+const RULES = [
+  { re: /\bperfect for (a |an )?(young |growing |new |busy )?(family|families|couple|couples|single|singles|kids?)\b/i,
+    tip: 'Describe the home itself (rooms, yard, layout) instead of who should live there.' },
+  { re: /\b(no kids|no children|adults only|kid[- ]free|child[- ]free)\b/i,
+    tip: 'Limits on who may live there can break fair housing rules. Remove this.' },
+  { re: /\b(empty nesters?|young professionals?|retirees?|newlyweds?|single moms?|single dads?|bachelor pad)\b/i,
+    tip: 'This describes the buyer, not the home. Describe the features instead.' },
+  { re: /\b(exclusive|exclusively for)\b/i,
+    tip: 'Check the context. Words like this can sound like a limit on who may buy.' },
+  { re: /\b(christian|jewish|muslim|catholic|church|synagogue|mosque|temple|religious)\b/i,
+    tip: 'Religion is protected. If you name a nearby place, keep it to a plain landmark, or drop it.' },
+  { re: /\b(safe|secure|quiet) (neighborhood|community|area)\b|\b(great|good|ideal) neighborhood\b/i,
+    tip: 'Words like this can be read as code for who lives nearby. Describe the features instead.' },
+  { re: /\b(good|great|top|excellent|best) schools?\b/i,
+    tip: 'Name the school district or school, and point readers to the official ratings.' },
+  { re: /\b(ideal|perfect|great) for (a )?(man|woman|men|women|girl|boy|guys|gals|bachelors?)\b/i,
+    tip: 'Sex is protected. Describe the home instead.' },
+  { re: /\b(handicapped|crippled|able-bodied|wheelchair-bound)\b/i,
+    tip: 'Use the word accessible, or describe the feature, such as step-free entry.' },
+  { re: /\b(hispanic|latino|latina|asian|black|white|african american) (family|families|buyers?|neighborhood|community)\b/i,
+    tip: 'Race and national origin are protected. Remove group labels.' },
+  { re: /\b(english[- ]speakers? only|speaks english only|english only)\b/i,
+    tip: 'Language limits can raise fair housing concerns. Remove this.' },
+  { re: /\b(no (section 8|vouchers?|housing vouchers)|no (government|public) assistance)\b/i,
+    tip: 'Source of income is protected in some states. Remove this and check your state rules.' },
+  { re: /\b(mature|adult|55\+|55 and over) (community|living|neighborhood)\b/i,
+    tip: 'This can signal an age limit. Describe the amenities instead, and check your state rules.' }
+];
+
+const $ = id => document.getElementById(id);
+
+function esc(s) {
+  return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+}
+
+function findHits(text) {
+  const hits = [];
+  RULES.forEach(rule => {
+    const re = new RegExp(rule.re.source, 'gi');
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      hits.push({ start: m.index, end: m.index + m[0].length, phrase: m[0], tip: rule.tip });
+    }
+  });
+  hits.sort((a, b) => a.start - b.start);
+  const kept = [];
+  let lastEnd = -1;
+  hits.forEach(h => { if (h.start >= lastEnd) { kept.push(h); lastEnd = h.end; } });
+  return kept;
+}
+
+function highlight(text, hits) {
+  let out = '';
+  let pos = 0;
+  hits.forEach(h => {
+    out += esc(text.slice(pos, h.start)) + '<span class="flag">' + esc(text.slice(h.start, h.end)) + '</span>';
+    pos = h.end;
+  });
+  return out + esc(text.slice(pos));
+}
+
+$('checkBtn').addEventListener('click', () => {
+  const text = $('text').value;
+  const res = $('results');
+  const words = (text.trim().match(/\S+/g) || []).length;
+  $('stats').innerHTML = '<strong>Words:</strong> ' + words + ' &nbsp; <strong>Characters:</strong> ' + text.length +
+    '<br><span class="note">Check your listing site for its current length limit before you post.</span>';
+  if (!text.trim()) { res.innerHTML = '<p>Paste some text first.</p>'; return; }
+  const hits = findHits(text);
+  if (hits.length === 0) {
+    res.innerHTML = '<p class="ok">No flagged words found.</p><p class="note">That does not mean the text is fully compliant. Read it once more before you publish.</p>';
+    return;
+  }
+  let html = '<h3>Words to review (' + hits.length + ')</h3><ul>';
+  hits.forEach(h => { html += '<li><span class="flag">' + esc(h.phrase) + '</span>: ' + esc(h.tip) + '</li>'; });
+  html += '</ul><h3>Preview</h3><div class="preview">' + highlight(text, hits) + '</div>';
+  res.innerHTML = html;
+});
+
+$('clearBtn').addEventListener('click', () => {
+  $('text').value = '';
+  $('stats').innerHTML = '';
+  $('results').innerHTML = '';
+});
+</script>
+</body>
+</html>

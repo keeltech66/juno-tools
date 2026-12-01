@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Listing Word Check</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+textarea{width:100%;height:220px;font-size:1rem;padding:.6rem;box-sizing:border-box}
+button{font-size:1rem;padding:.5rem 1rem;margin-top:.5rem;cursor:pointer}
+.flag{background:#fff3c4;padding:.6rem;border-radius:6px;margin:.4rem 0}
+.ok{background:#d7f5dd;padding:.6rem;border-radius:6px}
+small{color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Check your listing for risky phrases in 5 minutes. Free browser tool, no sign-up. Want a short AI video for your listing? #ad / affiliate link: https://higgsfield.ai?fpr=logan-6cfbbc Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Listing Word Check</h1>
+<p>Paste your listing text. This tool flags phrases that can break fair housing rules and suggests fact-based wording. It runs in your browser. Your text is not sent anywhere.</p>
+<textarea id='text' placeholder='Paste listing text here...'></textarea>
+<br>
+<button id='check'>Check text</button>
+<div id='results'></div>
+<p><small>This is a quick helper, not legal advice. Check your state and local fair housing rules, and ask your broker for a review.</small></p>
+<script>
+const RULES = [
+  {pat: /\b(perfect|ideal|great|made) for (a |an )?(young|single|newlywed|retired|empty[- ]nester|couple|couples|family|families|kids|children|singles)\b/i, tip: 'Describe the home, not the buyer. Remove who it is "perfect for."'},
+  {pat: /\b(no|without|adults?[- ]only) (kids|children|families|family|minors)\b|\badults?[- ]only\b/i, tip: 'Remove limits on families or children.'},
+  {pat: /\b(safe|safest|crime[- ]free|no crime)\b/i, tip: 'Safe is a judgment about who lives nearby. Use facts, such as "gated entry" or "well-lit street."'},
+  {pat: /\b(good|great|top|best) schools?\b/i, tip: 'Name a school only if you can verify the info on the official school site. Otherwise leave it out.'},
+  {pat: /\b(christian|church|churches|jewish|synagogue|muslim|mosque|catholic|religious)\b/i, tip: 'Remove religion references. You can list distances to places instead.'},
+  {pat: /\bexclusive (community|neighborhood|enclave)\b/i, tip: 'Exclusive suggests who is allowed. Describe a real feature instead.'},
+  {pat: /\b(ethnic|good area|bad area|bad neighborhood|changing neighborhood)\b/i, tip: 'Remove labels about the people in an area. Describe streets, parks and transit.'},
+  {pat: /\b(handicapped|able[- ]bodied|crippled)\b/i, tip: 'Use "accessible" only when it is true, and describe the feature, such as "step-free entry."'},
+  {pat: /\bbachelor(ette)? pad\b/i, tip: 'Remove. Describe the space instead.'}
+];
+function esc(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function check() {
+  const t = document.getElementById('text').value;
+  const out = document.getElementById('results');
+  if (!t.trim()) { out.innerHTML = '<p>Paste some text first.</p>'; return; }
+  const hits = RULES.map(r => ({m: t.match(r.pat), tip: r.tip})).filter(h => h.m);
+  if (hits.length === 0) { out.innerHTML = "<div class='ok'>No risky phrases found by this check. Still ask your broker for a review.</div>"; return; }
+  out.innerHTML = '<h2>' + hits.length + ' thing(s) to review</h2>' + hits.map(h => "<div class='flag'><b>&quot;" + esc(h.m[0]) + "&quot;</b><br>" + esc(h.tip) + '</div>').join('');
+}
+document.getElementById('check').addEventListener('click', check);
+</script>
+</body>
+</html>

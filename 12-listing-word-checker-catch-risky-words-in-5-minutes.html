@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Listing Word Checker</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.5;color:#222}
+textarea{width:100%;min-height:180px;font-size:1em;padding:10px;box-sizing:border-box}
+input{padding:6px;width:140px}
+.flag{border-left:4px solid #c0392b;background:#fdf2f2;padding:8px 10px;margin:8px 0}
+.review{border-left-color:#d68910;background:#fef9e7}
+.ok{border-left:4px solid #1e8449;background:#eafaf1;padding:8px 10px}
+small{color:#555;display:block}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Paste a listing and get a 5-minute check for risky fair housing words. Free, runs in your browser, no sign-up. Need short listing video clips? You could look at Higgsfield: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Listing Word Checker</h1>
+<p>Paste your listing text below. The tool looks for words and phrases that can point to a person's family, religion, age, race, or other protected traits. Fair housing rules are strict. This is a first check only. Ask your broker or local board when unsure.</p>
+<p><label for='txt'>Listing description</label></p>
+<textarea id='txt' placeholder='Paste your listing text here.'></textarea>
+<p id='stats'></p>
+<p><label>Your portal's character limit (optional, check the portal's help page): <input id='limit' type='number' min='0'></label></p>
+<p><button id='tidy'>Tidy spacing</button></p>
+<div id='results'></div>
+<script>
+const RULES = [
+  {re:/\bfamily[- ]friendly\b/i, level:'stop', why:'This describes the people who should live there, which fair housing rules discourage.', fix:'List home features, such as 3 bedrooms, a fenced yard, or a quiet street.'},
+  {re:/\b(perfect|ideal|great) for (a |an )?(young|retired|single|newlywed|couple|couples|family|families|professional|professionals|empty[- ]nester)s?\b/i, level:'stop', why:'This points to a type of buyer or renter.', fix:'Describe the space, such as an open kitchen or a home office nook.'},
+  {re:/\b(no|without) (kids|children)\b/i, level:'stop', why:'This mentions children, which fair housing rules protect.', fix:'Remove it. Describe the home only.'},
+  {re:/\badults?[- ]only\b/i, level:'stop', why:'This limits who can live there based on age.', fix:'Remove it.'},
+  {re:/\b(christian|jewish|muslim|catholic|church|mosque|synagogue|temple)\b/i, level:'review', why:'This mentions religion. A nearby place may be fine, but check it carefully.', fix:'Name the street or the nearby shops or parks instead.'},
+  {re:/\b(white|black|asian|hispanic|latino|latina)\b/i, level:'review', why:'This may mention race or ethnicity. It is fine if it describes a color or material, such as black granite.', fix:'If it describes a neighborhood or people, remove it.'},
+  {re:/\b(exclusive|private) (community|neighborhood|enclave)\b/i, level:'review', why:'This can suggest who lives there.', fix:'Describe the amenities, such as a pool or a walking trail.'},
+  {re:/\b(safe|safest) (neighborhood|area|community)\b/i, level:'review', why:'Safety claims can point to who lives nearby.', fix:'Describe features the home has, such as a security system or well-lit entry.'},
+  {re:/\bgood schools?\b/i, level:'review', why:'This can read as a comment on the families who live there.', fix:'Name the school district, or leave it out and point to official school data.'},
+  {re:/\b(retirees?|seniors?|elderly|mature)\b/i, level:'review', why:'This can suggest an age group.', fix:'Describe the home, such as single-level living or a low-maintenance yard.'},
+  {re:/\b(immigrants?|foreigners?)\b/i, level:'review', why:'This can point to national origin.', fix:'Remove it.'}
+];
+const txt = document.getElementById('txt');
+const limitEl = document.getElementById('limit');
+const statsEl = document.getElementById('stats');
+const resultsEl = document.getElementById('results');
+
+function check() {
+  const s = txt.value;
+  const words = (s.match(/\S+/g) || []).length;
+  const chars = s.length;
+  let line = words + ' words, ' + chars + ' characters.';
+  const lim = parseInt(limitEl.value, 10);
+  if (lim > 0) {
+    line += chars <= lim ? ' Under your limit by ' + (lim - chars) + '.' : ' Over your limit by ' + (chars - lim) + '. Trim the text.';
+  }
+  statsEl.textContent = line;
+  resultsEl.textContent = '';
+  if (!s.trim()) return;
+  let found = 0;
+  RULES.forEach(function (rule) {
+    const m = s.match(rule.re);
+    if (!m) return;
+    found++;
+    const box = document.createElement('div');
+    box.className = rule.level === 'stop' ? 'flag' : 'flag review';
+    const head = document.createElement('strong');
+    head.textContent = (rule.level === 'stop' ? 'Remove or change: ' : 'Check this: ') + m[0];
+    const why = document.createElement('div');
+    why.textContent = rule.why;
+    const fix = document.createElement('small');
+    fix.textContent = 'Try instead: ' + rule.fix;
+    box.append(head, why, fix);
+    resultsEl.appendChild(box);
+  });
+  if (!found) {
+    const ok = document.createElement('div');
+    ok.className = 'ok';
+    ok.textContent = 'No flagged words found. This is a first check only, not legal advice.';
+    resultsEl.appendChild(ok);
+  }
+}
+
+document.getElementById('tidy').addEventListener('click', function () {
+  txt.value = txt.value.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').replace(/!{2,}/g, '!').trim();
+  check();
+});
+txt.addEventListener('input', check);
+limitEl.addEventListener('input', check);
+check();
+</script>
+</body>
+</html>
