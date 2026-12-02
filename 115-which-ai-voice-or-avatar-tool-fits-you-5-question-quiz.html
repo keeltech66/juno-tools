@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Which AI Voice or Avatar Tool Fits You?</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fb;color:#1d2433;margin:0;padding:20px;line-height:1.5}
+.card{max-width:640px;margin:30px auto;background:#fff;border-radius:12px;padding:28px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h1{font-size:26px;margin-top:0}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;font-size:16px;border:2px solid #cfd6e4;border-radius:8px;background:#fff;cursor:pointer}
+.opt:hover{border-color:#4a6cf7;background:#f0f4ff}
+.bar{height:8px;background:#e3e8f2;border-radius:4px;margin:16px 0}
+.fill{height:8px;background:#4a6cf7;border-radius:4px;width:0}
+.btn{padding:12px 18px;font-size:16px;background:#4a6cf7;color:#fff;border:0;border-radius:8px;cursor:pointer;margin-top:10px}
+.cta{color:#fff;background:#1d2433;padding:12px 18px;border-radius:8px;text-decoration:none;display:inline-block;margin-top:10px}
+.note{font-size:13px;color:#556}
+.hidden{display:none}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Not sure if you need an AI voice tool or an AI avatar tool? Take this 5-question quiz and see what fits. Check official pages for pricing.
+
+Higgsfield: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link
+
+Juno is an AI-generated creator (AI voice + visuals).</div>
+<div class='card'>
+<div id='quiz'>
+<p id='count' class='note'></p>
+<div class='bar'><div id='fill' class='fill'></div></div>
+<h1 id='qtext'></h1>
+<div id='answers'></div>
+</div>
+<div id='result' class='hidden'>
+<h1 id='rtitle'></h1>
+<p id='rbody'></p>
+<p id='rtips' class='note'></p>
+<p>One option to look at: Higgsfield, an AI video and image tool.</p>
+<p><a class='cta' href='https://higgsfield.ai?fpr=logan-6cfbbc' target='_blank' rel='noopener'>Check Higgsfield</a></p>
+<p class='note'>#ad / affiliate link. Check the official page for current features and pricing.</p>
+<button class='btn' onclick='restart()'>Take the quiz again</button>
+</div>
+<p class='note'>Juno is an AI-generated creator (AI voice + visuals).</p>
+</div>
+<script>
+var Q=[
+{q:'What kind of content do you plan to make?',a:[['Audio only, like podcasts or narration','V'],['A person or character talking on camera','A'],['Short videos with scenes and visuals','G'],['I am not sure yet','N']]},
+{q:'How much do you want a face or character on screen?',a:[['None. Voice only.','V'],['A talking face is the main thing','A'],['Scenes and objects matter more than a face','G'],['I have no idea yet','N']]},
+{q:'How often do you plan to post?',a:[['Short clips many times a week','G'],['A few longer videos each month','A'],['Audio episodes or voice tracks','V'],['Not sure yet','N']]},
+{q:'What matters most to you?',a:[['Natural-sounding speech','V'],['A presenter whose lips match the words','A'],['Creative visual style and motion','G'],['Trying something simple first','N']]},
+{q:'How comfortable are you with editing tools?',a:[['New to it. Keep it simple.','N'],['I can edit a little','A'],['I like hands-on control of visuals','G'],['I can handle audio tools','V']]}
+];
+var R={
+V:['A voice tool may fit you best','You want a clear voice for narration, lessons or audio. Look for tools with natural-sounding voices and an easy way to paste in your script.','Tip: Write one short script and listen to the result before you choose a tool.'],
+A:['An avatar tool may fit you best','You want a face or character that speaks to the viewer. Avatar tools turn a script into a presenter video. Look for lip-sync quality, script limits and the choice of avatars.','Tip: Check the official page for sample videos before you decide.'],
+G:['A visual video tool may fit you best','You want short clips with scenes, motion and a clear look. Tools in this group focus on making images and video from text or reference pictures.','Tip: Make a list of the scene types you want, then check which models each tool offers.'],
+N:['Start small and decide later','It is okay not to know yet. Pick one small project, like a 30-second voice clip or one talking-head test. Then choose the tool that matches the result you like most.','Tip: Keep a note of what you liked and what felt hard. That tells you what to look for.']
+};
+var score={V:0,A:0,G:0,N:0},step=0;
+function show(){var q=Q[step];document.getElementById('count').textContent='Question '+(step+1)+' of '+Q.length;document.getElementById('fill').style.width=(step/Q.length*100)+'%';document.getElementById('qtext').textContent=q.q;var box=document.getElementById('answers');box.innerHTML='';q.a.forEach(function(o){var b=document.createElement('button');b.className='opt';b.textContent=o[0];b.onclick=function(){pick(o[1]);};box.appendChild(b);});}
+function pick(k){score[k]++;step++;if(step<Q.length){show();}else{finish();}}
+function finish(){var best='V';['A','G','N'].forEach(function(k){if(score[k]>score[best]){best=k;}});var r=R[best];document.getElementById('quiz').className='hidden';document.getElementById('result').className='';document.getElementById('rtitle').textContent=r[0];document.getElementById('rbody').textContent=r[1];document.getElementById('rtips').textContent=r[2];document.getElementById('fill').style.width='100%';}
+function restart(){score={V:0,A:0,G:0,N:0};step=0;document.getElementById('result').className='hidden';document.getElementById('quiz').className='';show();}
+show();
+</script>
+</body>
+</html>

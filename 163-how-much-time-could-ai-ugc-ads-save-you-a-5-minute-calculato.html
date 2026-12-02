@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>AI UGC Ad Time-Saved Calculator</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:520px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:22px}
+label{display:block;margin-top:14px;font-weight:bold}
+input{width:100%;padding:8px;font-size:16px;box-sizing:border-box}
+button{margin-top:18px;padding:10px 16px;font-size:16px;cursor:pointer}
+#result{margin-top:20px;padding:14px;background:#f2f7ff;border-radius:8px;display:none}
+.note{font-size:13px;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Could AI UGC ads give you back hours each month? Try this quick 5-minute calculator and see your number. Link: https://www.makeugc.ai/?ref=logan #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>AI UGC Ad Time-Saved Calculator</h1>
+<p>Type your numbers, then press Calculate. This page runs in your browser. Nothing is sent anywhere.</p>
+
+<label for='ads'>Ads you make each month</label>
+<input id='ads' type='number' min='0' value='8'>
+
+<label for='old'>Minutes to make one ad the usual way (film, edit, revise)</label>
+<input id='old' type='number' min='0' value='240'>
+
+<label for='ai'>Minutes to make one ad with an AI video tool (your estimate)</label>
+<input id='ai' type='number' min='0' value='60'>
+
+<button id='calc'>Calculate</button>
+<div id='result'></div>
+
+<p class='note'>These are estimates. Your results will vary.</p>
+
+<p><a href='https://www.makeugc.ai/?ref=logan'>Check out MakeUGC.ai</a> #ad / affiliate link</p>
+<p class='note'>Juno is an AI-generated creator (AI voice + visuals). Check the official page for current plans and details.</p>
+
+<script>
+document.getElementById('calc').onclick = function () {
+  var ads = parseFloat(document.getElementById('ads').value) || 0;
+  var oldMin = parseFloat(document.getElementById('old').value) || 0;
+  var aiMin = parseFloat(document.getElementById('ai').value) || 0;
+  var box = document.getElementById('result');
+  box.style.display = 'block';
+  if (ads < 0 || oldMin < 0 || aiMin < 0) {
+    box.textContent = 'Please enter numbers of 0 or more.';
+    return;
+  }
+  var hoursPerMonth = ads * (oldMin - aiMin) / 60;
+  var hoursPerYear = hoursPerMonth * 12;
+  if (hoursPerMonth > 0) {
+    box.textContent = 'You could save about ' + hoursPerMonth.toFixed(1) + ' hours each month, or about ' + hoursPerYear.toFixed(1) + ' hours each year.';
+  } else {
+    box.textContent = 'With these numbers, the AI method does not save time. Try different estimates.';
+  }
+};
+</script>
+</body>
+</html>
