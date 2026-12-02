@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Which AI Voice or Avatar Tool Fits You?</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6fb;color:#1d2433;margin:0;padding:20px;}
+.card{max-width:640px;margin:0 auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+h1{font-size:26px;margin-top:0;}
+h2{font-size:22px;}
+.option{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid #c9d2e3;border-radius:8px;background:#fff;font-size:16px;cursor:pointer;}
+.option:hover{border-color:#4a6cf7;}
+.btn{padding:10px 18px;border:none;border-radius:8px;background:#4a6cf7;color:#fff;font-size:16px;cursor:pointer;margin-top:12px;}
+.bar{height:8px;background:#e3e8f2;border-radius:4px;margin:12px 0 16px 0;}
+.bar span{display:block;height:8px;width:0%;background:#4a6cf7;border-radius:4px;}
+.small{font-size:14px;color:#4b5567;}
+.hidden{display:none;}
+a{color:#2d4fd6;}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Not sure which AI voice or avatar tool fits your goal? Take Juno&#x27;s 5-question quiz and get a plain pick. Check the official site: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<div class='card'>
+
+<div id='intro'>
+<h1>Which AI Voice or Avatar Tool Fits You?</h1>
+<p>Answer 5 short questions. You will get a plain pick for the type of AI voice or avatar tool that fits your goal.</p>
+<p class='small'>Juno is an AI-generated creator (AI voice + visuals).</p>
+<button class='btn' onclick='start()'>Start the quiz</button>
+</div>
+
+<div id='questions' class='hidden'>
+<p class='small' id='qnum'></p>
+<div class='bar'><span id='bar'></span></div>
+<h2 id='qtext'></h2>
+<div id='opts'></div>
+</div>
+
+<div id='result' class='hidden'>
+<p class='small'>Your result</p>
+<h2 id='rtitle'></h2>
+<p id='rtext'></p>
+<p class='small' id='rwhy'></p>
+<p>One option to compare: <a href='https://higgsfield.ai?fpr=logan-6cfbbc' target='_blank' rel='noopener sponsored'>Check Higgsfield on the official site</a> <span class='small'>#ad / affiliate link</span></p>
+<p class='small'>Check the official page for current features, terms and plans before you decide.</p>
+<button class='btn' onclick='restart()'>Take the quiz again</button>
+</div>
+
+<hr>
+<p class='small'>This quiz gives a general fit only. It does not promise any results. Juno is an AI-generated creator (AI voice + visuals).</p>
+</div>
+
+<script>
+var Q=[
+{q:'What do you want to make first?',o:[['A voice for narration or audio','V'],['A talking face on screen','A'],['Short clips with visuals and characters','S'],['Still deciding','N']]},
+{q:'Where will your content live?',o:[['Podcast, audio or course narration','V'],['A website or course with a presenter','A'],['Social media or video platforms','S'],['Not sure yet','N']]},
+{q:'What should the presenter look like?',o:[['A realistic-looking person from a photo','A'],['A fun, stylized character','S'],['No person on screen at all','V'],['No preference','N']]},
+{q:'How much time can you spend learning a new tool this week?',o:[['About 10 minutes','N'],['An afternoon','V'],['A few hours','S'],['As much time as it takes','A']]},
+{q:'What matters most to you?',o:[['A clear, natural voice','V'],['A realistic talking video','A'],['A full video workflow in one place','S'],['Simple to start','N']]}
+];
+var R={
+V:{t:'Voice first',x:'A voice-focused AI tool is likely your best starting point. Look for clear voice quality, the option to create a voice from your own recordings with permission, and simple export options.',w:'You picked audio or narration as your main goal.'},
+A:{t:'Talking avatar',x:'Look for an avatar tool that can turn a photo or a character into a talking presenter. Check the official page to see which face and lip-sync options are listed.',w:'You picked a talking face or a realistic presenter.'},
+S:{t:'Short video with characters',x:'A video tool with AI characters and visual styles may fit you well. The official site lists image, video and voice tools. Check the page to see what is included today.',w:'You picked short clips with visuals and characters.'},
+N:{t:'Not sure yet',x:'Start small. Pick one goal for your next project, like a 30-second voice clip or a short talking video. Then choose a tool that matches that one goal.',w:'You are still deciding, so a simple first step will help most.'}
+};
+var answers=[],cur=0;
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('questions').classList.remove('hidden');show();}
+function show(){var q=Q[cur];document.getElementById('qnum').textContent='Question '+(cur+1)+' of '+Q.length;document.getElementById('bar').style.width=(cur/Q.length*100)+'%';document.getElementById('qtext').textContent=q.q;var box=document.getElementById('opts');box.innerHTML='';q.o.forEach(function(opt){var b=document.createElement('button');b.className='option';b.textContent=opt[0];b.onclick=function(){answer(opt[1]);};box.appendChild(b);});}
+function answer(code){answers.push(code);cur++;if(cur<Q.length){show();}else{finish();}}
+function finish(){var count={V:0,A:0,S:0,N:0};answers.forEach(function(a){count[a]++;});var order=['V','A','S','N'];var best=order[0];for(var i=1;i<order.length;i++){if(count[order[i]]>count[best]){best=order[i];}}document.getElementById('bar').style.width='100%';document.getElementById('questions').classList.add('hidden');document.getElementById('rtitle').textContent=R[best].t;document.getElementById('rtext').textContent=R[best].x;document.getElementById('rwhy').textContent=R[best].w;document.getElementById('result').classList.remove('hidden');}
+function restart(){answers=[];cur=0;document.getElementById('result').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');}
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>UGC Ad Time Planner</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:480px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+label{display:block;margin-top:12px;font-weight:bold}
+input{width:100%;padding:8px;font-size:1em;box-sizing:border-box;margin-top:4px}
+button{margin-top:16px;padding:10px 16px;font-size:1em;cursor:pointer}
+#result,#aff{margin-top:20px;padding:14px;background:#f2f7ff;border-radius:8px;display:none}
+.note{font-size:0.85em;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>How many hours do your product videos take each month? Try this free 5-minute planner, type in your own numbers, and see the math. https://www.makeugc.ai/?ref=logan #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>UGC Ad Time Planner</h1>
+<p>Type in your own estimates. The math is done for you.</p>
+<label for='v'>Video ads you need each month</label>
+<input id='v' type='number' min='0' value='10'>
+<label for='f'>Minutes to film and edit one video yourself (your estimate)</label>
+<input id='f' type='number' min='0' value='120'>
+<label for='a'>Minutes to make one video with an AI tool (your estimate)</label>
+<input id='a' type='number' min='0' value='30'>
+<button onclick='calc()'>Calculate</button>
+<div id='result'></div>
+<div id='aff'><a href='https://www.makeugc.ai/?ref=logan' target='_blank' rel='sponsored'>Check the AI UGC tool on its official page for current plans</a><br><span class='note'>#ad / affiliate link</span></div>
+<p class='note'>These are estimates only. The results are not a promise of what you will get.</p>
+<script>
+function calc(){
+var v=parseFloat(document.getElementById('v').value);
+var f=parseFloat(document.getElementById('f').value);
+var a=parseFloat(document.getElementById('a').value);
+var r=document.getElementById('result');
+if(isNaN(v)||isNaN(f)||isNaN(a)||v<0||f<0||a<0){r.style.display='block';r.innerHTML='Please enter numbers of 0 or more.';return;}
+var hf=v*f/60, ha=v*a/60, free=hf-ha;
+r.style.display='block';
+r.innerHTML='<p>Hours per month, you film and edit: <b>'+hf.toFixed(1)+'</b></p><p>Hours per month, with an AI tool: <b>'+ha.toFixed(1)+'</b></p><p>Time you could free up each month: <b>'+(free>0?free.toFixed(1):'0.0')+' hours</b></p>'+(free>0?'':'<p>With these numbers, the AI route would not save time.</p>');
+document.getElementById('aff').style.display='block';
+}
+</script>
+</body>
+</html>

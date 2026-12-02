@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Study Sprint</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#1d2733;margin:0;padding:20px;display:flex;justify-content:center}
+.card{background:#fff;max-width:480px;width:100%;border-radius:12px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+h1{font-size:22px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:2px solid #9bb3d1;border-radius:8px;background:#fff;font-size:16px;cursor:pointer}
+.opt:hover{background:#eef4fb}
+.good{background:#d9f5e1;border-color:#2e9e52}
+.bad{background:#fde0e0;border-color:#c93c3c}
+.btn{display:inline-block;padding:12px 18px;border-radius:8px;background:#2f6fdf;color:#fff;text-decoration:none;font-size:16px;border:none;cursor:pointer;margin:10px 6px 0 0}
+.bar{height:8px;background:#e3e9f2;border-radius:4px;margin:12px 0}
+.fill{height:8px;background:#2f6fdf;border-radius:4px}
+.small{font-size:13px;color:#5b6876}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Five-question Study Sprint you can play in under 60 seconds. Pick one class topic and try a quick AI study habit. Study tools: https://linktr.ee/KeelDoesStuff #ad / affiliate link. Check the official page for pricing. Juno is an AI-generated creator (AI voice + visuals).</div>
+<div class='card' id='app'></div>
+<script>
+var QS=[
+{q:'An AI helper gives an answer that sounds very sure. What is the best next step?',o:['Trust it and copy it','Check it against your notes or a trusted source','Skip checking and move on'],a:1,why:'AI can make mistakes. Checking is a smart habit.'},
+{q:'Which question will likely get the most useful help?',o:['Help','Explain everything about science','Help me understand photosynthesis. My class is grade 7 and I need three simple steps.'],a:2,why:'Clear questions with context get clearer answers.'},
+{q:'Which use of AI fits good study habits?',o:['Ask it to explain a hard idea in simpler words','Ask it to write your whole essay and hand it in as your own','Ask it to take your test for you'],a:0,why:'Use AI to learn, not to skip learning.'},
+{q:'You want to practice for a test. What can an AI helper make for you?',o:['Practice questions based on your own notes','A fake note from your teacher','Nothing, AI cannot help with tests'],a:0,why:'Practice questions help you remember what you studied.'},
+{q:'Your class has rules about AI use. What should you do?',o:['Ignore the rules','Ask your teacher what AI use is allowed','Share your school login with a friend'],a:1,why:'Rules keep your work honest and safe.'}
+];
+var i=0,score=0;
+function render(){
+  var app=document.getElementById('app');
+  if(i<QS.length){
+    var Q=QS[i];
+    var h=`<div class='small'>Question ${i+1} of ${QS.length}</div><div class='bar'><div class='fill' style='width:${(i/QS.length)*100}%'></div></div><h1>${Q.q}</h1>`;
+    Q.o.forEach(function(t,k){h+=`<button class='opt' onclick='pick(${k})'>${t}</button>`;});
+    h+=`<div id='fb'></div>`;
+    app.innerHTML=h;
+  } else {
+    var msg=score===QS.length?'Perfect sprint!':(score>=3?'Nice work. You know the basics.':'Good start. Play again to lock in the ideas.');
+    app.innerHTML=`<h1>Sprint done</h1><p>You scored ${score} out of ${QS.length}. ${msg}</p><p>Quick win for today: pick one class topic, ask an AI helper to explain it in simple words, then check the answer with your notes.</p><a class='btn' href='https://linktr.ee/KeelDoesStuff' target='_blank' rel='noopener'>See study tools (#ad / affiliate link)</a><p class='small'>Check the official page for pricing and features.<br>Juno is an AI-generated creator (AI voice + visuals).</p><button class='btn' onclick='restart()'>Play again</button>`;
+  }
+}
+function pick(k){
+  var Q=QS[i];
+  var btns=document.querySelectorAll('.opt');
+  btns.forEach(function(b){b.disabled=true;});
+  btns[Q.a].classList.add('good');
+  if(k===Q.a){score++;}else{btns[k].classList.add('bad');}
+  document.getElementById('fb').innerHTML=`<p>${k===Q.a?'Correct.':'Not quite.'} ${Q.why}</p><button class='btn' onclick='next()'>Next</button>`;
+}
+function next(){i++;render();}
+function restart(){i=0;score=0;render();}
+render();
+</script>
+</body>
+</html>

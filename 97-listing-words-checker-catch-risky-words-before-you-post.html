@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Listing Words Checker</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+textarea{width:100%;height:180px;font-size:16px;padding:8px;box-sizing:border-box}
+button{font-size:16px;padding:10px 16px;margin-top:8px;cursor:pointer}
+.flag{background:#fff4e5;border-left:4px solid #f0a020;padding:8px;margin:8px 0}
+.ok{background:#e9f7ef;border-left:4px solid #2e9e5b;padding:8px;margin-top:12px}
+small{color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Writing a listing this week? Run the words through a quick check before you post. It runs in your browser with no sign-up. Want to test AI video for tours? #ad / affiliate link https://higgsfield.ai?fpr=logan-6cfbbc Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Listing Words Checker</h1>
+<p>Paste your listing description. This tool looks for words that some fair-housing guidance says to review. It runs in your browser. Nothing is sent anywhere.</p>
+<textarea id='text' placeholder='Paste the listing text here'></textarea>
+<br><button id='check'>Check text</button>
+<div id='out'></div>
+<p><small>This is a simple word check, not legal advice. Check your state rules and your broker's policy.</small></p>
+<script>
+const LIST = [
+ ['family-friendly', 'Describe the home, not the people who might live there. Try: spacious, quiet street, large yard.'],
+ ['perfect for families', 'Try: roomy layout, good yard space.'],
+ ['no children', 'Remove. Describe the home instead.'],
+ ['adults only', 'Remove unless the property is a legal senior community. Check the rules first.'],
+ ['christian', 'Remove. Describe the location instead, like: near shops and parks.'],
+ ['catholic', 'Remove. Describe the location instead.'],
+ ['church nearby', 'Try: near shops, bus line, or parks.'],
+ ['exclusive neighborhood', 'Try: quiet street, mature trees.'],
+ ['perfect for singles', 'Try: low-maintenance home, open floor plan.'],
+ ['young couple', 'Try: modern kitchen, open layout.'],
+ ['bachelor', 'Try: studio, open layout.'],
+ ['able-bodied', 'Remove. Describe features instead, like: step-free entry.'],
+ ['native english', 'Remove. Describe the home instead.']
+];
+document.getElementById('check').onclick = function () {
+ const t = document.getElementById('text').value.toLowerCase();
+ const out = document.getElementById('out');
+ out.innerHTML = '';
+ let hits = 0;
+ LIST.forEach(function (item) {
+ if (t.indexOf(item[0]) !== -1) {
+ hits++;
+ const d = document.createElement('div');
+ d.className = 'flag';
+ d.textContent = 'Review: ' + item[0] + '. ' + item[1];
+ out.appendChild(d);
+ }
+ });
+ if (hits === 0) {
+ const d = document.createElement('div');
+ d.className = 'ok';
+ d.textContent = 'No listed words found. Still read the text once yourself.';
+ out.appendChild(d);
+ }
+};
+</script>
+</body>
+</html>
