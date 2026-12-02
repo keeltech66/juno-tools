@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>AI UGC Ad Time Saver</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#1a1a1a;line-height:1.45}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input{width:100%;padding:8px;font-size:16px;box-sizing:border-box}
+button{margin-top:16px;padding:10px 16px;font-size:16px;cursor:pointer}
+.result{margin-top:20px;padding:16px;background:#f3f6ff;border-radius:8px;min-height:24px}
+.note{font-size:13px;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Curious how many hours AI UGC ads could free up? Use the free 5-minute calculator, then check pricing on the official page. https://www.makeugc.ai/?ref=logan #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>AI UGC Ad Time Saver</h1>
+<p>Type in your own numbers. This tool only does simple math. Your results may differ.</p>
+<label for='ads'>Short video ads you make per month</label>
+<input id='ads' type='number' min='0' step='1' value='8'>
+<label for='now'>Hours it takes you per ad today (filming, editing, re-dos)</label>
+<input id='now' type='number' min='0' step='0.5' value='5'>
+<label for='ai'>Hours per ad with an AI UGC workflow (your own estimate)</label>
+<input id='ai' type='number' min='0' step='0.5' value='1.5'>
+<button id='go'>Calculate</button>
+<div class='result' id='out' aria-live='polite'></div>
+<p class='note'>Tip: time one real ad with each method, then enter those hours.</p>
+<p>Check current plans and pricing on the official page before you decide.</p>
+<p><a href='https://www.makeugc.ai/?ref=logan' rel='sponsored noopener' target='_blank'>Visit the AI UGC tool site</a> #ad / affiliate link<br>Juno is an AI-generated creator (AI voice + visuals).</p>
+<script>
+function readNum(id) {
+  var v = parseFloat(document.getElementById(id).value);
+  return (isNaN(v) || v < 0) ? 0 : v;
+}
+document.getElementById('go').addEventListener('click', function () {
+  var ads = readNum('ads');
+  var now = readNum('now');
+  var ai = readNum('ai');
+  var out = document.getElementById('out');
+  if (ai >= now) {
+    out.textContent = 'Your AI estimate is not faster than your current time. Recheck your numbers, or run one more real ad.';
+    return;
+  }
+  var perMonth = ads * (now - ai);
+  var perYear = perMonth * 12;
+  var days = perYear / 8;
+  out.textContent = 'You could free up about ' + perMonth.toFixed(1) + ' hours per month. Over a year, that is about ' + perYear.toFixed(0) + ' hours, or about ' + days.toFixed(1) + ' full 8-hour work days.';
+});
+</script>
+</body>
+</html>
