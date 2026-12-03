@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Which AI Voice or Avatar Tool Fits You?</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1d1d1f;line-height:1.5;background:#fafafa}
+h1{font-size:1.6em;margin-bottom:4px}
+.sub{color:#555;margin-top:0}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:20px;margin-top:16px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid #bbb;border-radius:8px;background:#fff;font-size:1em;cursor:pointer}
+.opt:hover{border-color:#333;background:#f0f0f0}
+.btn{padding:10px 18px;border:0;border-radius:8px;background:#222;color:#fff;font-size:1em;cursor:pointer}
+.bar{height:8px;background:#e5e5e5;border-radius:4px;overflow:hidden}
+.bar div{height:100%;background:#333;width:0}
+.cta{display:inline-block;margin-top:10px;padding:10px 18px;background:#0b5cad;color:#fff;border-radius:8px;text-decoration:none}
+.disc{font-size:.85em;color:#555;border-top:1px solid #ddd;margin-top:18px;padding-top:12px}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Not sure which AI voice or avatar tool fits you? Take the 5-question quiz (link in bio) and get one plain pick. Check the official page for current plans. https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Which AI voice or avatar tool fits you?</h1>
+<p class='sub'>Answer 5 short questions to get one plain recommendation.</p>
+<div class='card' id='quiz'>
+<div class='bar'><div id='bar'></div></div>
+<p id='count'></p>
+<h2 id='q'></h2>
+<div id='opts'></div>
+</div>
+<div class='card' id='result' hidden>
+<h2 id='rtitle'></h2>
+<p id='rtext'></p>
+<p id='rwhy'></p>
+<p>If you want one place for video, images and voice, Higgsfield is one option to look at.</p>
+<a class='cta' href='https://higgsfield.ai?fpr=logan-6cfbbc' target='_blank' rel='noopener sponsored'>See Higgsfield on its official page</a>
+<p><button class='btn' onclick='restart()'>Take the quiz again</button></p>
+<p class='disc'>#ad / affiliate link<br>Juno is an AI-generated creator (AI voice + visuals).<br>Prices and plans change, so check the official page before you decide.</p>
+</div>
+<script>
+var Q=[
+{q:'What will you make most?',o:[['Videos where a person talks to the camera','avatar'],['Voiceovers for videos, slides or audio','narr'],['Videos with a voice I can shape myself','custom'],['A mix of video, images and voice','studio']]},
+{q:'Do you want a face or character on screen?',o:[['Yes, a digital person who speaks','avatar'],['No, just the sound of words','narr'],['Only if it sounds like my own voice','custom'],['Sometimes, mixed with other visuals','studio']]},
+{q:'What is your main goal?',o:[['Explain ideas clearly','narr'],['Build a channel with one steady look','avatar'],['Keep one voice that sounds the same every time','custom'],['Make many ideas quickly in one place','studio']]},
+{q:'How do you like to learn new tools?',o:[['One simple job done well','narr'],['A short guide, then go','avatar'],['Tweaking settings until it sounds right','custom'],['One main tool for everything','studio']]},
+{q:'What matters most to you?',o:[['Speed and simple steps','narr'],['A presenter that looks the same each time','avatar'],['Full control over the voice sound','custom'],['A variety of tools in one place','studio']]}
+];
+var R={
+avatar:{t:'Your pick: an AI avatar presenter',x:'You likely want a digital person who speaks your script on camera. This suits lessons, explainers and talk-style videos where a steady face helps people follow along.',w:'Tip: look for tools that let you choose the look and add your own script. Use only faces and voices you have permission to use.'},
+narr:{t:'Your pick: an AI voice narrator',x:'You likely want clear, natural voiceovers. This suits explainers, slideshows and audio clips where the words matter most.',w:'Tip: pick a tool that lets you adjust speed and pauses so your voiceover fits your audience.'},
+custom:{t:'Your pick: a custom AI voice',x:'You likely want one steady voice across all your work. This suits channels and brands that want the same sound every time.',w:'Tip: check how each tool handles voice permissions before you make a voice that sounds like a real person.'},
+studio:{t:'Your pick: an all-in-one AI studio',x:'You likely want one place for video, images and voice. This suits people who like to mix many kinds of media in one project.',w:'Tip: compare how much each studio covers, then check its official page for what is included today.'}
+};
+var i=0,s={avatar:0,narr:0,custom:0,studio:0};
+function show(){
+  var p=Q[i];
+  document.getElementById('bar').style.width=(i/Q.length*100)+'%';
+  document.getElementById('count').textContent='Question '+(i+1)+' of '+Q.length;
+  document.getElementById('q').textContent=p.q;
+  var box=document.getElementById('opts');box.innerHTML='';
+  p.o.forEach(function(opt){
+    var b=document.createElement('button');b.className='opt';b.textContent=opt[0];
+    b.onclick=function(){s[opt[1]]++;i++;if(i<Q.length){show();}else{finish();}};
+    box.appendChild(b);
+  });
+}
+function finish(){
+  var keys=['avatar','narr','custom','studio'],best='avatar';
+  keys.forEach(function(k){if(s[k]>s[best])best=k;});
+  var r=R[best];
+  document.getElementById('bar').style.width='100%';
+  document.getElementById('count').textContent='';
+  document.getElementById('q').textContent='Done!';
+  document.getElementById('opts').innerHTML='';
+  document.getElementById('rtitle').textContent=r.t;
+  document.getElementById('rtext').textContent=r.x;
+  document.getElementById('rwhy').textContent=r.w;
+  document.getElementById('result').hidden=false;
+}
+function restart(){
+  i=0;s={avatar:0,narr:0,custom:0,studio:0};
+  document.getElementById('result').hidden=true;
+  show();
+}
+show();
+</script>
+</body>
+</html>

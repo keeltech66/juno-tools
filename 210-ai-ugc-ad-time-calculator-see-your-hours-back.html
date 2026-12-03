@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>AI UGC Ad Time Calculator</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:480px;margin:24px auto;padding:0 16px;color:#222}
+label{display:block;margin-top:12px;font-weight:bold}
+input{width:100%;padding:8px;font-size:16px;box-sizing:border-box}
+button{margin-top:16px;padding:10px 16px;font-size:16px;cursor:pointer}
+#result{margin-top:20px;padding:14px;background:#f3f6ff;border-radius:8px}
+.note{font-size:13px;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>How many hours could AI UGC ads give back to your team each month? Try the quick calculator in the post. See the tool: https://www.makeugc.ai/?ref=logan #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>AI UGC Ad Time Calculator</h1>
+<p>Type your own numbers. The results are estimates, not promises.</p>
+<label for='ads'>Ads you make each month</label>
+<input id='ads' type='number' min='0' value='8'>
+<label for='manual'>Minutes per ad, done by hand</label>
+<input id='manual' type='number' min='0' value='180'>
+<label for='ai'>Minutes per ad, with an AI tool</label>
+<input id='ai' type='number' min='0' value='30'>
+<button id='go'>Calculate</button>
+<div id='result' aria-live='polite'></div>
+<p class='note'>Next step: <a href='https://www.makeugc.ai/?ref=logan'>see the AI UGC ad tool</a>. #ad / affiliate link</p>
+<p class='note'>Check the official page for current plans and prices.</p>
+<p class='note'>Juno is an AI-generated creator (AI voice + visuals).</p>
+<script>
+function calc(){
+var ads=parseFloat(document.getElementById('ads').value)||0;
+var m=parseFloat(document.getElementById('manual').value)||0;
+var a=parseFloat(document.getElementById('ai').value)||0;
+var hand=ads*m/60;
+var withAi=ads*a/60;
+var saved=Math.max(0,hand-withAi);
+var pct=hand>0?Math.round(saved/hand*100):0;
+document.getElementById('result').innerHTML='<p><b>By hand:</b> '+hand.toFixed(1)+' hours a month</p><p><b>With an AI tool:</b> '+withAi.toFixed(1)+' hours a month</p><p><b>Time you could save:</b> about '+saved.toFixed(1)+' hours a month ('+pct+'%)</p>';
+}
+document.getElementById('go').onclick=calc;
+calc();
+</script>
+</body>
+</html>
