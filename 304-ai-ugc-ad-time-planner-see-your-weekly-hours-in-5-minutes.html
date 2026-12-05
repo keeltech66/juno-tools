@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>AI UGC Ad Time Planner</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f5f7fb; color: #1d2433; margin: 0; padding: 20px; }
+  .card { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  h1 { font-size: 1.5rem; margin-top: 0; }
+  label { display: block; margin-top: 14px; font-weight: bold; font-size: 0.95rem; }
+  input { width: 100%; padding: 8px; font-size: 1rem; box-sizing: border-box; margin-top: 4px; border: 1px solid #ccd; border-radius: 6px; }
+  button { margin-top: 18px; width: 100%; padding: 12px; font-size: 1rem; background: #2d6cdf; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  #result { margin-top: 20px; padding: 16px; background: #eef4ff; border-radius: 8px; display: none; }
+  #error { color: #b00020; margin-top: 10px; min-height: 1em; }
+  .cta { display: inline-block; margin-top: 12px; padding: 10px 14px; background: #1d2433; color: #fff; text-decoration: none; border-radius: 6px; }
+  .note { font-size: 0.85rem; color: #555; margin-top: 14px; }
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Plan your AI UGC ad week in 5 minutes. Enter your numbers in this free calculator and see your weekly hours. Check the official page for plans and prices: https://www.makeugc.ai/?ref=logan #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<div class='card'>
+  <h1>AI UGC Ad Time Planner</h1>
+  <p>Enter your own numbers. This tool gives a rough estimate of your weekly hours. It is not a promise of results.</p>
+
+  <label for='ideas'>Ad ideas you want to test each week</label>
+  <input type='number' id='ideas' min='1' value='5'>
+
+  <label for='hooks'>Hook versions per idea</label>
+  <input type='number' id='hooks' min='1' value='3'>
+
+  <label for='manual'>Minutes to make one video the old way (script, film, edit)</label>
+  <input type='number' id='manual' min='1' value='180'>
+
+  <label for='ai'>Minutes to make one video with AI tools (script, review, export)</label>
+  <input type='number' id='ai' min='1' value='30'>
+
+  <button id='calc'>Calculate my estimate</button>
+  <div id='error'></div>
+
+  <div id='result'>
+    <p><strong>Videos per week:</strong> <span id='videos'></span></p>
+    <p><strong>Old way:</strong> <span id='oldHours'></span> hours per week</p>
+    <p><strong>With AI tools:</strong> <span id='aiHours'></span> hours per week</p>
+    <p><strong>Estimated hours freed:</strong> <span id='freed'></span> hours per week (about <span id='month'></span> hours per month)</p>
+    <p>Want to try an AI UGC video tool? Check the official page for current plans and prices.</p>
+    <a class='cta' href='https://www.makeugc.ai/?ref=logan' target='_blank' rel='noopener'>Check makeugc.ai</a>
+    <p class='note'>#ad / affiliate link</p>
+  </div>
+  <p class='note'>Estimates use simple math on the numbers you enter. Your real results will vary.</p>
+</div>
+<script>
+function calc() {
+  var ideas = parseFloat(document.getElementById('ideas').value);
+  var hooks = parseFloat(document.getElementById('hooks').value);
+  var manual = parseFloat(document.getElementById('manual').value);
+  var ai = parseFloat(document.getElementById('ai').value);
+  var err = document.getElementById('error');
+  var res = document.getElementById('result');
+  var vals = [ideas, hooks, manual, ai];
+  for (var i = 0; i < vals.length; i++) {
+    if (isNaN(vals[i]) || vals[i] <= 0) {
+      err.textContent = 'Please enter a number above zero in every box.';
+      res.style.display = 'none';
+      return;
+    }
+  }
+  if (ai >= manual) {
+    err.textContent = 'The AI minutes are the same or higher than the old minutes. Check your numbers.';
+    res.style.display = 'none';
+    return;
+  }
+  err.textContent = '';
+  var videos = Math.round(ideas * hooks);
+  var oldH = videos * manual / 60;
+  var aiH = videos * ai / 60;
+  var freed = oldH - aiH;
+  document.getElementById('videos').textContent = videos;
+  document.getElementById('oldHours').textContent = oldH.toFixed(1);
+  document.getElementById('aiHours').textContent = aiH.toFixed(1);
+  document.getElementById('freed').textContent = freed.toFixed(1);
+  document.getElementById('month').textContent = (freed * 52 / 12).toFixed(1);
+  res.style.display = 'block';
+}
+document.getElementById('calc').addEventListener('click', calc);
+</script>
+</body>
+</html>
