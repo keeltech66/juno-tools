@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Study Sprint Catch</title>
+<style>
+body{margin:0;background:#1d2440;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
+#top{display:flex;gap:24px;font-size:18px;margin-bottom:8px}
+canvas{background:#2a3566;border-radius:12px;touch-action:none;max-width:100%}
+#end{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#end a{color:#ffd166;font-size:18px}
+button{margin-top:12px;padding:10px 20px;font-size:16px;border:0;border-radius:8px;background:#ffd166;cursor:pointer}
+small{opacity:.85;max-width:320px;display:block;margin-top:10px}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Beat the 60-second clock: catch good study habits, dodge the copy-paste shortcuts. Play Study Sprint Catch on the Juno site. Study tool picks here: https://linktr.ee/KeelDoesStuff #ad / affiliate link Juno is an AI-generated creator (AI voice + visuals).</div>
+<div id='top'><span>Score: <b id='s'>0</b></span><span>Time: <b id='t'>60</b></span></div>
+<canvas id='c' width='320' height='480'></canvas>
+<p>Move with the mouse, touch, or arrow keys.</p>
+<div id='end'>
+<h2>Time is up!</h2>
+<p>Your score: <b id='fs'>0</b></p>
+<p>Good study habits add up. Keep the good ones. Skip the copy-paste ones.</p>
+<p><a href='https://linktr.ee/KeelDoesStuff' target='_blank' rel='noopener'>See study tool picks (check each official page for current prices)</a></p>
+<small>#ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</small>
+<button id='again'>Play again</button>
+</div>
+<script>
+const c=document.getElementById('c');
+const g=c.getContext('2d');
+const W=320,H=480;
+const sEl=document.getElementById('s');
+const tEl=document.getElementById('t');
+const endEl=document.getElementById('end');
+const items=[
+{w:'Clear question',good:true},
+{w:'Ask for an example',good:true},
+{w:'Make a summary',good:true},
+{w:'Check your facts',good:true},
+{w:'Copy-paste essay',good:false},
+{w:'Skip the reading',good:false}
+];
+const keys={};
+let player,drops,score,timeLeft,running,last,spawnT;
+function reset(){
+  player={x:W/2,w:90};
+  drops=[];score=0;timeLeft=60;spawnT=0;running=true;last=performance.now();
+  sEl.textContent=0;tEl.textContent=60;endEl.style.display='none';
+}
+function endGame(){
+  running=false;timeLeft=0;
+  tEl.textContent=0;
+  document.getElementById('fs').textContent=score;
+  endEl.style.display='flex';
+}
+function update(dt){
+  if(keys['ArrowLeft'])player.x-=300*dt;
+  if(keys['ArrowRight'])player.x+=300*dt;
+  player.x=Math.max(player.w/2,Math.min(W-player.w/2,player.x));
+  spawnT-=dt;
+  if(spawnT<=0){
+    drops.push({x:30+Math.random()*(W-60),y:-20,speed:90+Math.random()*70,it:items[Math.floor(Math.random()*items.length)]});
+    spawnT=0.8;
+  }
+  for(const d of drops)d.y+=d.speed*dt;
+  drops=drops.filter(d=>{
+    const caught=d.y>=H-50&&d.y<=H-30&&Math.abs(d.x-player.x)<player.w/2;
+    if(caught){
+      score=Math.max(0,score+(d.it.good?1:-1));
+      sEl.textContent=score;
+      return false;
+    }
+    return d.y<H+20;
+  });
+  timeLeft-=dt;
+  tEl.textContent=Math.max(0,Math.ceil(timeLeft));
+  if(timeLeft<=0)endGame();
+}
+function draw(){
+  g.clearRect(0,0,W,H);
+  g.font='12px Arial';g.textAlign='center';g.textBaseline='middle';
+  for(const d of drops){
+    const bw=g.measureText(d.it.w).width+14;
+    g.fillStyle=d.it.good?'#06d6a0':'#ef476f';
+    g.fillRect(d.x-bw/2,d.y-11,bw,22);
+    g.fillStyle='#111';
+    g.fillText(d.it.w,d.x,d.y);
+  }
+  g.fillStyle='#ffd166';
+  g.fillRect(player.x-player.w/2,H-30,player.w,14);
+}
+function frame(now){
+  if(!running)return;
+  const dt=Math.min(0.05,(now-last)/1000);
+  last=now;
+  update(dt);
+  draw();
+  if(running)requestAnimationFrame(frame);
+}
+c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();player.x=(e.clientX-r.left)*W/r.width;});
+c.addEventListener('touchmove',e=>{e.preventDefault();const r=c.getBoundingClientRect();player.x=(e.touches[0].clientX-r.left)*W/r.width;},{passive:false});
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.preventDefault();keys[e.key]=true;});
+addEventListener('keyup',e=>{keys[e.key]=false;});
+document.getElementById('again').onclick=()=>{reset();requestAnimationFrame(frame);};
+reset();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

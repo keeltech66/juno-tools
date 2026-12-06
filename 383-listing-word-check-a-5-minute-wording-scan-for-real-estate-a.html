@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Listing Word Check</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:24px auto;padding:0 16px;line-height:1.5;color:#222}
+textarea{width:100%;min-height:180px;padding:10px;font-size:1rem;box-sizing:border-box}
+button{padding:10px 16px;font-size:1rem;margin-top:8px;cursor:pointer}
+.ok{color:#0a6b2d;font-weight:bold}
+.flag{background:#fff3cd;border-left:4px solid #e0a800;padding:8px 12px;margin:8px 0}
+.small{font-size:.9rem;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Quick 5-minute check for your listing wording. Free, and it runs in your browser. Want short AI video clips from listing photos? Look at Higgsfield: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Listing Word Check</h1>
+<p>Paste a listing description. This tool flags words that may need a second look under Fair Housing rules. It runs in your browser. Nothing you paste is sent anywhere.</p>
+<textarea id='text' placeholder='Paste the listing description here'></textarea>
+<br>
+<button id='check'>Check wording</button>
+<p id='stats' class='small'></p>
+<div id='results'></div>
+<p class='small'>This is a starting point, not legal advice. Read the official HUD Fair Housing guidance and your local rules before you publish.</p>
+<script>
+const RISKY = [
+  ['family-friendly', 'Can point to family status.'],
+  ['no kids', 'Can point to family status.'],
+  ['adults only', 'Can point to family status.'],
+  ['young couple', 'Can point to family status or age.'],
+  ['empty nester', 'Can point to age.'],
+  ['perfect for singles', 'Can point to marital status.'],
+  ['bachelor pad', 'Can point to sex or marital status.'],
+  ['christian', 'Can point to religion.'],
+  ['catholic', 'Can point to religion.'],
+  ['jewish', 'Can point to religion.'],
+  ['church nearby', 'Can point to religion.'],
+  ['ethnic neighborhood', 'Can point to national origin.'],
+  ['able-bodied', 'Can point to disability.'],
+  ['no handicap', 'Can point to disability.'],
+  ['safe neighborhood', 'Can be read as a code for who lives there.'],
+  ['crime-free', 'Can be read as a code for who lives there.'],
+  ['exclusive', 'Can suggest who is wanted. It may be fine in context.']
+];
+function hasPhrase(text, phrase) {
+  const re = new RegExp('(^|[^a-z])' + phrase + '([^a-z]|$)', 'i');
+  return re.test(text);
+}
+document.getElementById('check').onclick = function () {
+  const t = document.getElementById('text').value;
+  const words = t.trim().split(/\s+/).filter(function (w) { return w.length > 0; }).length;
+  const sentences = t.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; }).length;
+  document.getElementById('stats').textContent = 'Words: ' + words + '. Sentences: ' + sentences + '.';
+  const box = document.getElementById('results');
+  box.innerHTML = '';
+  const hits = RISKY.filter(function (r) { return hasPhrase(t, r[0]); });
+  if (hits.length === 0) {
+    const ok = document.createElement('p');
+    ok.className = 'ok';
+    ok.textContent = 'No flagged words found. Still read it once yourself.';
+    box.appendChild(ok);
+    return;
+  }
+  hits.forEach(function (r) {
+    const d = document.createElement('div');
+    d.className = 'flag';
+    d.textContent = 'Flagged: ' + r[0] + '. ' + r[1] + ' Try describing the home itself, like open kitchen or quiet street.';
+    box.appendChild(d);
+  });
+};
+</script>
+</body>
+</html>
