@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>AI UGC Ad Time Planner</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:560px;margin:24px auto;padding:0 16px;color:#222;line-height:1.5}
+label{display:block;margin-top:12px;font-weight:bold}
+input{width:100%;padding:8px;box-sizing:border-box;font-size:1em}
+button{margin-top:16px;padding:10px 16px;font-size:1em;cursor:pointer}
+.result{margin-top:20px;padding:14px;background:#f3f7ff;border-radius:8px}
+.note{font-size:0.9em;color:#555}
+.cta{display:inline-block;margin-top:12px;padding:10px 14px;background:#222;color:#fff;text-decoration:none;border-radius:6px}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Estimate your ad video length and monthly hours in about 5 minutes with this free planner. Check the official page for details: https://www.makeugc.ai/?ref=logan #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>AI UGC Ad Time Planner</h1>
+<p>Type in your own numbers. The planner shows the time you could free up and how long your ad should run.</p>
+
+<label for='vids'>Ad videos you make each month</label>
+<input id='vids' type='number' min='0' value='8'>
+
+<label for='manual'>Minutes to make one video by hand (your guess)</label>
+<input id='manual' type='number' min='0' value='120'>
+
+<label for='ai'>Minutes an AI workflow might take per video (your guess)</label>
+<input id='ai' type='number' min='0' value='30'>
+
+<label for='scenes'>Scenes in your ad</label>
+<input id='scenes' type='number' min='1' value='4'>
+
+<label for='secs'>Seconds per scene</label>
+<input id='secs' type='number' min='1' value='5'>
+
+<button id='go'>Calculate</button>
+
+<div class='result' id='out' aria-live='polite'></div>
+
+<p class='note'>These results come from your own guesses. They are estimates, not promises.</p>
+
+<a class='cta' href='https://www.makeugc.ai/?ref=logan' target='_blank' rel='noopener'>Check the official makeugc.ai page</a>
+<p class='note'>#ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</p>
+
+<script>
+function num(id){var v=parseFloat(document.getElementById(id).value);return (isNaN(v)||v<0)?0:v;}
+function run(){
+var vids=num('vids'),manual=num('manual'),ai=num('ai'),scenes=num('scenes'),secs=num('secs');
+var savedMin=Math.max(0,vids*(manual-ai));
+var hours=savedMin/60;
+var length=scenes*secs;
+var tip;
+if(length<=0){tip='Add at least one scene.';}
+else if(length<=15){tip='Short and punchy. Good for a quick hook.';}
+else if(length<=30){tip='A solid length for most feeds.';}
+else{tip='This is long. Try 30 seconds or less.';}
+document.getElementById('out').innerHTML='<p><strong>Time you could free up each month:</strong> about '+hours.toFixed(1)+' hours ('+Math.round(savedMin)+' minutes)</p><p><strong>Your ad length:</strong> '+length+' seconds. '+tip+'</p>';
+}
+document.getElementById('go').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
