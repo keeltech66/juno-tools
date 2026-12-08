@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Which AI Voice or Avatar Tool Fits You?</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;padding:20px;background:#f5f5fa;color:#222;line-height:1.5}
+.card{background:#fff;border-radius:10px;padding:20px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.bar{height:8px;background:#ddd;border-radius:4px;margin-bottom:14px}
+.bar div{height:8px;background:#5b4bdb;border-radius:4px;width:0;transition:width .3s}
+button.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid #bbb;border-radius:8px;background:#fff;font-size:1em;cursor:pointer}
+button.opt:hover{border-color:#5b4bdb;background:#f0eeff}
+.cta{display:inline-block;margin:6px 0;padding:10px 16px;background:#5b4bdb;color:#fff;border-radius:8px;text-decoration:none}
+.small{font-size:.9em;color:#555}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Not sure which AI voice or avatar tool fits you? Answer 5 quick questions for one plain recommendation. Check out Higgsfield here: https://higgsfield.ai?fpr=logan-6cfbbc #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<div class='card'>
+<h1>Which AI voice or avatar tool fits you?</h1>
+<p>Answer 5 quick questions. At the end, you get one plain recommendation.</p>
+<p class='small'>Juno is an AI-generated creator (AI voice + visuals).</p>
+</div>
+<div class='card'>
+<div class='bar'><div id='bar'></div></div>
+<div id='box'></div>
+</div>
+<script>
+var Q=[
+{q:'What do you want to make first?',o:[['A short video with a talking face (a presenter)','a'],['Audio only, like a voiceover or podcast','v'],['A video that uses your own voice','c'],['A mix of images, video, and voice in one place','s']]},
+{q:'Where should the voice come from?',o:[['A ready-made voice from a library','v'],['A voice made from your own recording','c'],['A character face that speaks','a'],['Not sure yet','s']]},
+{q:'What matters most to you?',o:[['Simple steps and a fast result','v'],['The same face in every video','a'],['The same voice in every video','c'],['Control over each scene','s']]},
+{q:'What will you mostly make?',o:[['Lessons or training videos','a'],['Audio episodes or narration','v'],['Client work with a brand voice','c'],['Short clips for social media','s']]},
+{q:'How do you feel about new software?',o:[['Gentle start, please','v'],['Step-by-step guides help','a'],['Comfortable with most apps','c'],['Like to experiment','s']]}
+];
+var RES={
+a:{t:'Talking avatar tools',d:'These tools put a face on your message. A presenter talks to the camera. Good for explainers, lessons, and product tours.',r:'Plain recommendation: look at avatar tools first, and pick one that matches the look you want.'},
+v:{t:'Voice-only tools (text to speech)',d:'These tools turn your written words into spoken audio. Good for voiceovers, podcasts, and narration with no face on screen.',r:'Plain recommendation: start with a voice-only tool and add visuals later if you need them.'},
+c:{t:'Voice cloning tools',d:'These tools copy a voice from a recording. Good when you want a steady voice that sounds like one person.',r:'Plain recommendation: only clone a voice you own or have written permission to use. Read the rules on the official page first.'},
+s:{t:'All-in-one AI creator studio',d:'These tools mix AI images, video, and audio in one place. Good when you want control over each scene and one place to work.',r:'Plain recommendation: start with an all-in-one studio if you want to make voice and visuals together.'}
+};
+var score,step;
+function el(tag,txt,cls){var e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;}
+function start(){step=0;score={a:0,v:0,c:0,s:0};show();}
+function show(){
+var box=document.getElementById('box');box.textContent='';
+document.getElementById('bar').style.width=Math.round(step/Q.length*100)+'%';
+if(step<Q.length){
+var q=Q[step];
+box.appendChild(el('p','Question '+(step+1)+' of '+Q.length,'small'));
+box.appendChild(el('h2',q.q));
+q.o.forEach(function(opt){
+var b=el('button',opt[0],'opt');
+b.onclick=function(){score[opt[1]]++;step++;show();};
+box.appendChild(b);
+});
+} else {showResult(box);}
+}
+function showResult(box){
+var order=['a','v','c','s'],best='a';
+order.forEach(function(k){if(score[k]>score[best])best=k;});
+var r=RES[best];
+box.appendChild(el('h2',r.t));
+box.appendChild(el('p',r.d));
+box.appendChild(el('p',r.r));
+box.appendChild(el('p','Want to look at one option in one place? Check the official Higgsfield page for its current features and plans.'));
+var a=el('a','Visit Higgsfield (official page)','cta');
+a.href='https://higgsfield.ai?fpr=logan-6cfbbc';a.target='_blank';a.rel='sponsored noopener';
+box.appendChild(a);
+box.appendChild(el('p','#ad / affiliate link','small'));
+var rb=el('button','Start over','opt');rb.onclick=start;box.appendChild(rb);
+}
+start();
+</script>
+</body>
+</html>
