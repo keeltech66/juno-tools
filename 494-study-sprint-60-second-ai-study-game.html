@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Study Sprint: Idea Catcher</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f172a;color:#f1f5f9;font-family:system-ui,sans-serif;text-align:center;padding:8px}
+h1{font-size:1.4rem;margin:6px}
+#hud{font-size:1.1rem;margin:6px}
+canvas{background:#1e293b;border-radius:12px;max-width:94vw;touch-action:none;cursor:pointer}
+button{font-size:1rem;padding:10px 18px;margin:6px;border:0;border-radius:8px;background:#38bdf8;color:#0f172a;font-weight:bold;cursor:pointer}
+#pad{display:none}
+#pad button{width:110px}
+#end{display:none;max-width:320px}
+.small{font-size:.85rem;color:#cbd5e1}
+a{color:#7dd3fc}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>New 60-second browser game: Study Sprint. Catch the green ideas, dodge the distractions, then try the 5-minute quick win. Browse AI study tools: https://linktr.ee/KeelDoesStuff #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>Study Sprint: Idea Catcher</h1>
+<p class='small'>Catch green <b>Ideas</b>. Dodge red <b>Distractions</b>. You have 60 seconds.</p>
+<div id='hud'>Score: <span id='sc'>0</span> | Time: <span id='tm'>60</span></div>
+<canvas id='c' width='300' height='420'></canvas>
+<div id='pad'><button id='L'>Left</button><button id='R'>Right</button></div>
+<button id='go'>Start</button>
+<div id='end'>
+<h2 id='msg'></h2>
+<p id='final'></p>
+<p>Your 5-minute quick win: pick one messy note from class. Ask an AI tool to outline it in three bullets. Read the bullets out loud once. Check the official page of any tool for its current terms before you sign up.</p>
+<p><a href='https://linktr.ee/KeelDoesStuff' target='_blank' rel='noopener'>Browse AI study tools (#ad / affiliate link)</a></p>
+<p class='small'>Juno is an AI-generated creator (AI voice + visuals).</p>
+<button id='again'>Play again</button>
+</div>
+<script>
+const cv=document.getElementById('c');
+const ctx=cv.getContext('2d');
+const LANES=[50,150,250];
+const GOOD=['Outline','Quiz me','Flashcards','Summary','Plan'];
+const BAD=['Scroll','Video','Snack','Games','Later'];
+let lane=1,items=[],score=0,left=60,running=false,last=0,spawnT=0;
+function $(i){return document.getElementById(i);}
+function spawn(){
+const g=Math.random()<0.6;
+const arr=g?GOOD:BAD;
+items.push({lane:Math.floor(Math.random()*3),y:-20,good:g,word:arr[Math.floor(Math.random()*arr.length)],checked:false,caught:false,gone:false});
+}
+function move(d){if(running){lane=Math.max(0,Math.min(2,lane+d));}}
+function draw(){
+ctx.clearRect(0,0,300,420);
+ctx.fillStyle='#334155';
+for(const x of LANES){ctx.fillRect(x-1,0,2,420);}
+ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px system-ui';
+for(const it of items){
+ctx.fillStyle=it.good?'#22c55e':'#ef4444';
+ctx.fillRect(LANES[it.lane]-40,it.y-14,80,28);
+ctx.fillStyle='#0f172a';ctx.fillText(it.word,LANES[it.lane],it.y);
+}
+ctx.fillStyle='#facc15';ctx.fillRect(LANES[lane]-35,380,70,12);
+}
+function finish(){
+running=false;
+$('msg').textContent=score>=15?'Sharp focus!':(score>=5?'Nice run!':'Round two?');
+$('final').textContent='Final score: '+score;
+$('end').style.display='block';
+$('pad').style.display='none';
+$('go').style.display='none';
+}
+function loop(t){
+if(!running)return;
+const dt=Math.min(0.05,(t-last)/1000);
+last=t;
+left-=dt;
+spawnT-=dt;
+const speed=120+(60-left)*2;
+if(spawnT<=0){spawn();spawnT=Math.max(0.4,0.9-(60-left)*0.008);}
+for(const it of items){
+it.y+=speed*dt;
+if(!it.checked&&it.y>=370){
+it.checked=true;
+if(it.lane===lane){it.caught=true;score+=it.good?1:-1;}
+}
+if(it.y>450)it.gone=true;
+}
+items=items.filter(i=>!i.gone&&!i.caught);
+draw();
+$('sc').textContent=score;
+$('tm').textContent=Math.max(0,Math.ceil(left));
+if(left<=0){finish();return;}
+requestAnimationFrame(loop);
+}
+function start(){
+lane=1;items=[];score=0;left=60;spawnT=0.5;running=true;last=performance.now();
+$('end').style.display='none';
+$('go').style.display='none';
+$('pad').style.display='block';
+requestAnimationFrame(loop);
+}
+document.addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft'||e.key==='a')move(-1);
+if(e.key==='ArrowRight'||e.key==='d')move(1);
+});
+$('L').onclick=()=>move(-1);
+$('R').onclick=()=>move(1);
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*(300/r.width);move(x<150?-1:1);});
+$('go').onclick=start;
+$('again').onclick=start;
+draw();
+</script>
+</body>
+</html>

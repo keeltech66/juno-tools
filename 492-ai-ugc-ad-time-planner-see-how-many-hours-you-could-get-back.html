@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>AI UGC Ad Time Planner</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:520px;margin:24px auto;padding:0 16px;color:#222;background:#fafafa}
+h1{font-size:22px}
+label{display:block;margin-top:14px;font-weight:bold}
+input{width:100%;padding:8px;font-size:16px;box-sizing:border-box;margin-top:4px}
+button{margin-top:18px;padding:10px 16px;font-size:16px;background:#1a73e8;color:#fff;border:none;border-radius:6px;cursor:pointer}
+#result{margin-top:20px;padding:14px;background:#fff;border:1px solid #ddd;border-radius:6px;display:none}
+.note{font-size:13px;color:#555;margin-top:16px}
+</style>
+</head>
+<body><div style='font:14px system-ui;padding:6px;background:#fffbe6;border-bottom:1px solid #ddd'>Plan your month of ad videos in 5 minutes. Type in your numbers and see how many hours you could get back. Check the official page here: https://www.makeugc.ai/?ref=logan #ad / affiliate link. Juno is an AI-generated creator (AI voice + visuals).</div>
+<h1>AI UGC Ad Time Planner</h1>
+<p>Type in your own numbers. This gives a rough estimate of monthly hours. It is not a promise.</p>
+
+<label for='videos'>How many ad videos do you make each month?</label>
+<input type='number' id='videos' min='0' value='8'>
+
+<label for='hoursNow'>Hours your team spends per video now (planning, filming, editing)</label>
+<input type='number' id='hoursNow' min='0' step='0.5' value='6'>
+
+<label for='hoursAi'>Hours you think an AI UGC workflow would take per video (scripting, choosing, reviewing)</label>
+<input type='number' id='hoursAi' min='0' step='0.5' value='1'>
+
+<button id='calc'>Calculate</button>
+<div id='result'></div>
+
+<p class='note'>Check the official page for current plans and details before you decide.</p>
+<p><a href='https://www.makeugc.ai/?ref=logan' target='_blank' rel='noopener'>See the official AI UGC tool page</a> #ad / affiliate link</p>
+<p class='note'>Juno is an AI-generated creator (AI voice + visuals).</p>
+
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var videos = parseFloat(document.getElementById('videos').value) || 0;
+  var now = parseFloat(document.getElementById('hoursNow').value) || 0;
+  var ai = parseFloat(document.getElementById('hoursAi').value) || 0;
+  var box = document.getElementById('result');
+  box.style.display = 'block';
+  if (videos <= 0) {
+    box.innerHTML = '<p>Enter how many ad videos you make each month.</p>';
+    return;
+  }
+  var monthNow = videos * now;
+  var monthAi = videos * ai;
+  var saved = monthNow - monthAi;
+  var line = saved > 0
+    ? 'You could get back about ' + saved.toFixed(1) + ' hours a month.'
+    : 'With these numbers, the AI workflow would not save time. Try different estimates.';
+  var days = saved > 0 ? (saved / 8).toFixed(1) : '0';
+  box.innerHTML = '<p><strong>Hours now:</strong> ' + monthNow.toFixed(1) + '</p>'
+    + '<p><strong>Hours with an AI workflow:</strong> ' + monthAi.toFixed(1) + '</p>'
+    + '<p>' + line + '</p>'
+    + '<p>That is about ' + days + ' work days (8-hour days).</p>';
+});
+</script>
+</body>
+</html>
